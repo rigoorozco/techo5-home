@@ -10,5 +10,14 @@
   "api": 1,
   "capabilities": [
     "screen"
+  ],
+  "args": [
+    "--matter-socket",
+    "{state}/matter.sock",
+    "--managed-backend"
+  ],
+  "files": [
+    "node-armv7.tar.gz",
+    "matter-backend.tar.gz"
   ]
 }

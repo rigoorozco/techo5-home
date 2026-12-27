@@ -21,7 +21,8 @@ The add-on sources live at the repository root:
 - `scripts/build-home.py` — host checks and ARMv7 cross-build against the pinned
   TECHO5 SDK.
 - `scripts/publish_release.sh` — validated, explicit GitHub release publishing.
-- `licenses/` — retained third-party notices.
+- `licenses/` — retained third-party notices and `dependency-inventory.json`,
+  the full bundled-dependency inventory generated from the release archives.
 - `LICENSE` — MIT license.
 
 ## Build and test
