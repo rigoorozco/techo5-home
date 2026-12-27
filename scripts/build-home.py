@@ -12,6 +12,16 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLKIT = ROOT / "techo5-dev-toolkit"
+APP_PATHS = ("addon.json", "go.mod", "go.sum", "main.go", "internal")
+
+
+def application_files():
+    for name in APP_PATHS:
+        path = ROOT / name
+        if path.is_dir():
+            yield from (p for p in sorted(path.rglob("*")) if p.is_file())
+        else:
+            yield path
 
 
 def main():
@@ -40,7 +50,13 @@ def main():
         sdk = temp / "sdk"
         hashes = sdk_build.stage_sdk(source, sdk)
         work = temp / "home"
-        shutil.copytree(ROOT / "apps/home", work)
+        work.mkdir()
+        for name in APP_PATHS:
+            source_path = ROOT / name
+            if source_path.is_dir():
+                shutil.copytree(source_path, work / name)
+            else:
+                shutil.copy2(source_path, work / name)
         with (work / "go.mod").open("a") as f:
             f.write('\nreplace github.com/HuskerMinion/techo5/echod => ../sdk\n')
         def run(*cmd, cwd=work):
@@ -52,18 +68,18 @@ def main():
         env["CGO_ENABLED"] = "1"
         run("go", "test", "-race", "-mod=readonly", "./...")
         env["CGO_ENABLED"] = "0"
-        run("go", "build", "-mod=readonly", "-trimpath", "-buildvcs=false", "-o", str(work / "home-host"), "./cmd/techo5-home")
+        run("go", "build", "-mod=readonly", "-trimpath", "-buildvcs=false", "-o", str(work / "home-host"), ".")
         env.update(GOOS="linux", GOARCH="arm", GOARM="7")
         artifact = work / "techo5-home"
-        run("go", "build", "-mod=readonly", "-trimpath", "-buildvcs=false", "-o", str(artifact), "./cmd/techo5-home")
+        run("go", "build", "-mod=readonly", "-trimpath", "-buildvcs=false", "-o", str(artifact), ".")
         spec = importlib.util.spec_from_file_location("deploy_plan", TOOLKIT / "scripts/deploy_plan.py")
         deploy_plan = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(deploy_plan)
         provenance = deploy_plan.inspect_elf(artifact)
         provenance.update(source_revision=revision, go=subprocess.check_output(["go", "version"], text=True).strip(),
                           goos="linux", goarch="arm", goarm="7", cgo_enabled="0", sdk_files_sha256=hashes,
-                          application_files_sha256={str(path.relative_to(ROOT / "apps/home")): hashlib.sha256(path.read_bytes()).hexdigest()
-                                                    for path in sorted((ROOT / "apps/home").rglob("*")) if path.is_file()},
+                          application_files_sha256={str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+                                                    for path in application_files()},
                           third_party={"github.com/gorilla/websocket": "v1.5.3 (BSD-2-Clause; see go.sum)"},
                           installable=False)
         a.output.mkdir(parents=True)
