@@ -45,7 +45,9 @@ not an installable release; hardware validation is still required.
 
 ## Releases
 
-Release artifacts are staged separately and are not tracked in Git. Before
+Release artifacts are staged separately and are not tracked in Git. The binary
+and provenance are taken from the CI artifact of the tag's build run; the
+pinned runtime and backend archives are staged alongside them. Before
 publishing, prepare the staged assets with a valid `SHA256SUMS` file. The release
 helper validates those checksums and only publishes when explicitly invoked:
 
@@ -54,8 +56,9 @@ scripts/publish_release.sh -n -r OWNER/REPO -t v0.2.0 -a /path/to/release-assets
 ```
 
 Use `-n` for a dry run. Omitting `-n` requires confirmation; see
-`scripts/publish_release.sh -h` for the other options. No GitHub release has been
-published by this repository's current staging setup.
+`scripts/publish_release.sh -h` for the other options. The published
+[v0.2.0 release](https://github.com/rigoorozco/techo5-home/releases/tag/v0.2.0)
+assets are built from this tag's CI run.
 
 ## License
 
