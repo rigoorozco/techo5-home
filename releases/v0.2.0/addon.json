@@ -1,0 +1,23 @@
+{
+  "id": "techo5-home",
+  "version": "0.2.0",
+  "command": [
+    "techo5-home"
+  ],
+  "ports": [],
+  "root": false,
+  "memory_mb": 192,
+  "api": 1,
+  "capabilities": [
+    "screen"
+  ],
+  "args": [
+    "--matter-socket",
+    "{state}/matter.sock",
+    "--managed-backend"
+  ],
+  "files": [
+    "node-armv7.tar.gz",
+    "matter-backend.tar.gz"
+  ]
+}
