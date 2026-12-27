@@ -13,3 +13,7 @@ extra files, provenance, and SHA256SUMS. No GitHub publication has been performe
 Catalog release URLs, measured resource reservations, ports review, and maintainer
 catalog entry/signing remain pending. Host and fake checks do not establish hardware
 validation.
+
+The GitHub Actions build workflow checks out the pinned TECHO5 SDK, prefetches the
+pinned Gorilla dependency, runs host tests/vet/race checks and the ARMv7 build, and
+uploads a build artifact. It does not build ARM64 or publish a release.
