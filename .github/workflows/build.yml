@@ -13,6 +13,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
@@ -29,8 +33,18 @@ jobs:
             go mod download github.com/gorilla/websocket@v1.5.3
       - name: Test and build Home
         run: |
+          stamp=""
+          if [ "$GITHUB_REF_TYPE" = tag ]; then stamp="--version $GITHUB_REF_NAME"; fi
           python3 scripts/build-home.py --source "$RUNNER_TEMP/techo5" \
-            --module-cache "$RUNNER_TEMP/go-modules" --output "$RUNNER_TEMP/home-build"
+            --module-cache "$RUNNER_TEMP/go-modules" --output "$RUNNER_TEMP/home-build" $stamp
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-path: |
+            ${{ runner.temp }}/home-build/techo5-home-arm
+            ${{ runner.temp }}/home-build/techo5-home-arm64
+            ${{ runner.temp }}/home-build/addon.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: techo5-home-${{ github.ref_name }}

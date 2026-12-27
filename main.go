@@ -19,6 +19,9 @@ import (
 	"techo5.dev/home/internal/ui"
 )
 
+// version is stamped by the release build (-ldflags "-X main.version=...").
+var version = "dev"
+
 func main() {
 	socket := flag.String("matter-socket", "", "private local Matter.js Unix socket (required)")
 	metadata := flag.String("metadata-dir", "", "private application metadata directory (defaults to add-on state/metadata)")
@@ -87,6 +90,6 @@ func run(ctx context.Context, socket, metadata string) error {
 	if hello.API != 1 || !screen || hello.Device.Width <= 0 || hello.Device.Height <= 0 {
 		return errors.New("native screen unavailable")
 	}
-	log.Print("TECHO5 Home ready; open its Add-ons tile")
+	log.Printf("TECHO5 Home %s ready; open its Add-ons tile", version)
 	return addon.Run(ctx, client, backend, store, ui.New(hello.Device.Width, hello.Device.Height, data))
 }
