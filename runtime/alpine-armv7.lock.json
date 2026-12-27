@@ -1,0 +1,125 @@
+{
+  "purpose": "Private Phase 1 candidate; not a system package install or release runtime",
+  "architecture": "armv7",
+  "packages": [
+    {
+      "name": "nodejs",
+      "version": "24.24.0-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/nodejs-24.24.0-r0.apk",
+      "sha256": "ebf2741a681f7d312e23ffa4447a1c580a4fd1cb5a74a52e2945c465d83b6b87",
+      "license": "MIT"
+    },
+    {
+      "name": "ada-libs",
+      "version": "4.0.0-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/ada-libs-4.0.0-r0.apk",
+      "sha256": "20708e0a2ce408b5c9f4bc7cd051232ea15106e115864e9edcefda6240b647db",
+      "license": "( Apache-2.0 OR MIT ) AND MPL-2.0"
+    },
+    {
+      "name": "brotli-libs",
+      "version": "1.2.1-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/brotli-libs-1.2.1-r0.apk",
+      "sha256": "6fbd0db184ced5aee0d86a9da6dac6af5b56f6d1a4fa21d62d50b3cfc81ec7ae",
+      "license": "MIT"
+    },
+    {
+      "name": "musl",
+      "version": "1.2.6-r3",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/musl-1.2.6-r3.apk",
+      "sha256": "9fca75b09538f9788b1ca800d56cd93dd4d584fac76a57c959666a9a0b93d397",
+      "license": "MIT"
+    },
+    {
+      "name": "c-ares",
+      "version": "1.34.9-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/c-ares-1.34.9-r0.apk",
+      "sha256": "5530ad14c0c20aa6321bafbb99902aa23879548ec858a236061be75a27f5309e",
+      "license": "MIT"
+    },
+    {
+      "name": "libcrypto3",
+      "version": "3.5.10-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/libcrypto3-3.5.10-r0.apk",
+      "sha256": "b54b63fd36a5f550240d5cf895477f0f8cc53546f6d17741c6d6506aa4efde03",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libgcc",
+      "version": "15.2.0-r5",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/libgcc-15.2.0-r5.apk",
+      "sha256": "70aa586717f20bf57f80c06d454712095964261c02c92f8d3a120a0aecd05934",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "icu-libs",
+      "version": "78.1-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/icu-libs-78.1-r0.apk",
+      "sha256": "6f4316b3a46ce659daf05ea07809965d92423a420affa9039cee43dfcca80b2a",
+      "license": "ICU"
+    },
+    {
+      "name": "nghttp2-libs",
+      "version": "1.70.0-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/nghttp2-libs-1.70.0-r0.apk",
+      "sha256": "d162d69667b1334ee62b7794b6f1ccd08c79361bb745105cc5a52472eeffc2bc",
+      "license": "MIT"
+    },
+    {
+      "name": "simdjson",
+      "version": "4.2.4-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/simdjson-4.2.4-r0.apk",
+      "sha256": "f07b23cc45e903e4f07e5ac61bf530cf14b5ca5479d0017853ef8fd65e3dc4b3",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "simdutf",
+      "version": "9.0.0-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/simdutf-9.0.0-r0.apk",
+      "sha256": "a54d84f047f62cfa99761ff6cb3c2022e1a9b2aa48200e5f5ad24f410b326cfb",
+      "license": "Apache-2.0 OR MIT"
+    },
+    {
+      "name": "sqlite-libs",
+      "version": "3.54.1-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/sqlite-libs-3.54.1-r0.apk",
+      "sha256": "f9a063ef62bc4f1b739fa7b2bc5d6c11215098a436e23e148d8928c6bde625cd",
+      "license": "blessing"
+    },
+    {
+      "name": "libssl3",
+      "version": "3.5.10-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/libssl3-3.5.10-r0.apk",
+      "sha256": "b46bddfc24bf7def3cdbbf8b922a9597ddb1a839242d1df1304437dbff0473ac",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "libstdc++",
+      "version": "15.2.0-r5",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/libstdc++-15.2.0-r5.apk",
+      "sha256": "c57f103f92812e2c6c8fb81ffa61df3dcb08a49917a2284aff64bddeade6f310",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later"
+    },
+    {
+      "name": "zlib",
+      "version": "1.4-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/zlib-1.4-r0.apk",
+      "sha256": "7ff3adec6ee811a8e7ac2c37e3119fa0923d087590ff52507362bbaa67b12b81",
+      "license": "Zlib"
+    },
+    {
+      "name": "zstd-libs",
+      "version": "1.6.0-r1",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/zstd-libs-1.6.0-r1.apk",
+      "sha256": "0ffea5b968b4452711f0f7d22bc5e5fd537fd3f719f103a5b0646d95fb1d56d1",
+      "license": "BSD-3-Clause OR GPL-2.0-or-later"
+    },
+    {
+      "name": "icu-data-en",
+      "version": "78.1-r0",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/armv7/icu-data-en-78.1-r0.apk",
+      "sha256": "344b21bbd5b2f288ec21d2e2a7143f3782b64a622b1ebbc44beb9704b075327e",
+      "license": "ICU"
+    }
+  ]
+}

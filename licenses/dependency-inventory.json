@@ -25,11 +25,22 @@
       "sha256": "9266782a3bf3bc1165a374973676691bf537a1dc589360daafcaed285e81ddc4",
       "size": 18866162
     },
-    "node_runtime_archive": {
-      "file": "node-armv7.tar.gz",
-      "sha256": "784538cbe834c0da810232593cb4f9fb9663a4a33782c4b15e6908ad6f2e96d3",
-      "size": 24986658
-    }
+    "node_runtime_archives": [
+      {
+        "file": "node-runtime-armv7.tar.gz",
+        "arch": "arm (armv7, ELF32 ARM runtime)",
+        "sha256": "784538cbe834c0da810232593cb4f9fb9663a4a33782c4b15e6908ad6f2e96d3",
+        "size": 24986658,
+        "source": "runtime/alpine-armv7.lock.json (Alpine 3.24 armv7 APKs, hash-verified)"
+      },
+      {
+        "file": "node-runtime-arm64.tar.gz",
+        "arch": "arm64 (aarch64, ELF64 AArch64 runtime)",
+        "sha256": "85d795930c9bc77f9d1665ca1057524d628fcfe917c91cb3873ac643fa5031fb",
+        "size": 27250066,
+        "source": "runtime/alpine-aarch64.lock.json (Alpine 3.24 aarch64 APKs, hash-verified)"
+      }
+    ]
   },
   "repository_license": {
     "spdx": "MIT",

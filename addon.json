@@ -17,7 +17,7 @@
     "--managed-backend"
   ],
   "files": [
-    "node-armv7.tar.gz",
+    "node-runtime.tar.gz",
     "matter-backend.tar.gz"
   ]
 }
