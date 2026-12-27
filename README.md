@@ -29,8 +29,10 @@ The add-on sources live at the repository root:
 
 CI uses Go 1.22.2, checks out the pinned TECHO5 SDK, and prefetches the pinned
 Gorilla WebSocket dependency. The build helper runs the SDK and application tests,
-`go vet`, race-enabled host tests, and host and ARMv7 builds. It requires an existing
-clean SDK checkout at the documented revision and a pre-fetched Go module cache:
+`go vet`, `gofmt`, race-enabled host tests, and static cross-builds for both device
+ABIs: `techo5-home-arm` (ARMv7, GOARM=7) and `techo5-home-arm64` (AArch64). It
+requires an existing clean SDK checkout at the documented revision and a pre-fetched
+Go module cache:
 
 ```sh
 python3 scripts/build-home.py \
@@ -39,9 +41,10 @@ python3 scripts/build-home.py \
   --output /path/to/new-build-directory
 ```
 
-The output directory must not already exist. The helper produces host and ARMv7
-binaries, `addon.json`, notices, and provenance. Its result is a build artifact,
-not an installable release; hardware validation is still required.
+The output directory must not already exist. The helper produces the two device
+binaries, a host binary, `addon.json`, `SHA256SUMS`, notices, and provenance; on a tag
+it stamps the release version into the binaries (`main.version`). Its result is a build
+artifact, not an installable release; hardware validation is still required.
 
 ## Releases
 
