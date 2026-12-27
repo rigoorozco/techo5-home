@@ -4,7 +4,22 @@
   "candidate": {
     "id": "techo5-home",
     "version": "0.2.0",
-    "executable_sha256": "fa7586f0617c38323e75bf4be0dc222b6040e0b989ccd15705e6681d9e515078",
+    "binaries": [
+      {
+        "file": "techo5-home-arm",
+        "abi": "ELF32 little-endian ARM EABI5 (GOOS=linux, GOARCH=arm, GOARM=7, CGO_ENABLED=0)",
+        "sha256": "cac0539b9e27bfc4d345db0fbd40d28dca15e0bc09c7a1eb8d7c7142fd66fd88",
+        "size": 5505176,
+        "note": "built by CI from tag v0.2.0; identical in two independent CI runs"
+      },
+      {
+        "file": "techo5-home-arm64",
+        "abi": "ELF64 little-endian AArch64 (GOOS=linux, GOARCH=arm64, CGO_ENABLED=0)",
+        "sha256": "23b1c5635c827b5eee46f26f949ef84282aae3addc30caefe6192a56d0556c64",
+        "size": 5374104,
+        "note": "built by CI from tag v0.2.0; identical in two independent CI runs; not yet hardware-validated on an arm64 device"
+      }
+    ],
     "matter_backend_archive": {
       "file": "matter-backend.tar.gz",
       "sha256": "9266782a3bf3bc1165a374973676691bf537a1dc589360daafcaed285e81ddc4",
